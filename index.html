@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+
+  <!-- PWA manifest link — browsers read this to allow "Install" -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Fallback icons for iOS (Safari doesn't read manifest icons) -->
+  <link rel="apple-touch-icon" sizes="152x152" href="./icons/icon-152x152.png" />
+  <link rel="icon"            sizes="96x96"   href="./icons/icon-96x96.png"   type="image/png" />
+
+  <title>TaskFlow – My Motivational To-Do</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+
+  <!-- ─── OFFLINE BANNER ─────────────────────────────────── -->
+  <!-- Shown / hidden by app.js based on navigator.onLine      -->
+  <div id="offline-banner" class="hidden">
+    <span>📶 You are offline — changes are saved locally and will sync when you reconnect.</span>
+  </div>
+
+  <!-- ─── MAIN WRAPPER ───────────────────────────────────── -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1>📝 TaskFlow</h1>
+      <p class="subtitle">Stay motivated. Stay organised.</p>
+    </header>
+
+    <!-- ─── QUOTE CARD ───────────────────────────────────── -->
+    <section class="quote-card">
+      <div class="quote-icon">💬</div>
+      <p id="quote-text" class="quote-text">"Loading…"</p>
+      <p id="quote-author" class="quote-author">— …</p>
+      <button id="btn-new-quote" class="btn btn-secondary">🔄 New Quote</button>
+    </section>
+
+    <!-- ─── ADD TASK FORM ────────────────────────────────── -->
+    <section class="add-task-section">
+      <h2>Add a New Task</h2>
+      <div class="form-row">
+        <input
+          type="text"
+          id="task-desc"
+          class="input-text"
+          placeholder="What needs to be done?"
+          aria-label="Task description"
+        />
+      </div>
+      <div class="form-row">
+        <label for="task-deadline">Deadline</label>
+        <input
+          type="date"
+          id="task-deadline"
+          class="input-date"
+          aria-label="Deadline date"
+        />
+      </div>
+      <button id="btn-add" class="btn btn-primary">➕ Add Task</button>
+    </section>
+
+    <!-- ─── TASK LIST ────────────────────────────────────── -->
+    <section class="task-list-section">
+      <h2>My Tasks</h2>
+      <!-- Legend so the user knows what each colour means -->
+      <div class="legend">
+        <span class="legend-item green">🟢 On track</span>
+        <span class="legend-item yellow">🟡 This week</span>
+        <span class="legend-item orange">🟠 Very soon</span>
+        <span class="legend-item red">🔴 Overdue</span>
+      </div>
+      <!-- app.js fills this <ul> dynamically -->
+      <ul id="task-list"></ul>
+    </section>
+
+  </div><!-- /app-container -->
+
+  <!-- ─── SCRIPTS ──────────────────────────────────────── -->
+  <!-- db.js must load before app.js because app.js calls its functions -->
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

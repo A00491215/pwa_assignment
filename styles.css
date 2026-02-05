@@ -1,0 +1,337 @@
+/* ============================================================
+   styles.css
+   All visual styling for the TaskFlow PWA.
+   Organised in sections that match the HTML structure.
+   ============================================================ */
+
+/* ── CSS VARIABLES (change colours / fonts here for the whole app) ── */
+:root {
+  --bg-dark:       #0f172a;   /* page background */
+  --bg-card:       #1e293b;   /* card backgrounds */
+  --bg-card-hover: #293548;   /* card hover state */
+  --text-primary:  #f1f5f9;   /* main text */
+  --text-secondary:#94a3b8;   /* subtitles / labels */
+  --accent:        #3b82f6;   /* blue buttons / links */
+  --accent-hover:  #60a5fa;
+  --radius:        12px;      /* border-radius everywhere */
+  --shadow:        0 4px 24px rgba(0,0,0,0.35);
+
+  /* Deadline colours */
+  --clr-green:  #22c55e;
+  --clr-yellow: #eab308;
+  --clr-orange: #f97316;
+  --clr-red:    #ef4444;
+}
+
+/* ── RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  padding: 0;
+}
+
+/* ── OFFLINE BANNER ──────────────────────────────────────── */
+/* Sits at the very top; hidden by default (class "hidden") */
+#offline-banner {
+  background: linear-gradient(135deg, #7c2d12, #991b1b);
+  color: #fecaca;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+#offline-banner.hidden {
+  display: none;
+}
+
+/* ── APP CONTAINER (max-width + centered) ────────────────── */
+.app-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 18px 60px;  /* bottom padding for mobile scroll */
+}
+
+/* ── HEADER ──────────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.app-header h1 {
+  font-size: 2rem;
+  letter-spacing: -0.5px;
+}
+.app-header .subtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+/* ── QUOTE CARD ──────────────────────────────────────────── */
+.quote-card {
+  background: var(--bg-card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  padding: 24px 20px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle top-border accent */
+.quote-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6);
+}
+.quote-icon {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.quote-text {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.quote-author {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  font-size: 1rem;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-secondary {
+  background: #334155;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  padding: 7px 16px;
+}
+.btn-secondary:hover {
+  background: #475569;
+}
+
+/* ── ADD-TASK SECTION ────────────────────────────────────── */
+.add-task-section {
+  background: var(--bg-card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.add-task-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+.form-row {
+  margin-bottom: 10px;
+}
+.form-row label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+.input-text,
+.input-date {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0f172a;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-text:focus,
+.input-date:focus {
+  border-color: var(--accent);
+}
+/* Make the date-picker text visible on dark backgrounds (Chrome) */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* ── TASK LIST SECTION ───────────────────────────────────── */
+.task-list-section {
+  background: var(--bg-card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  box-shadow: var(--shadow);
+}
+.task-list-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* Legend row */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ── INDIVIDUAL TASK CARD ────────────────────────────────── */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 14px 14px;
+  margin-bottom: 10px;
+  gap: 10px;
+  transition: background 0.2s;
+  /* left-border colour set by deadline class below */
+  border-left: 4px solid transparent;
+}
+.task-item:hover {
+  background: var(--bg-card-hover);
+}
+
+/* ── DEADLINE COLOUR CLASSES ─────────────────────────────── */
+.task-item.green  { border-left-color: var(--clr-green); }
+.task-item.yellow { border-left-color: var(--clr-yellow); }
+.task-item.orange { border-left-color: var(--clr-orange); }
+.task-item.red    { border-left-color: var(--clr-red); }
+
+/* ── COMPLETED TASK OVERLAY ──────────────────────────────── */
+.task-item.completed .task-desc {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+/* ── TASK INFO (left side) ───────────────────────────────── */
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0; /* lets long text wrap instead of overflowing */
+}
+.task-desc {
+  font-weight: 600;
+  font-size: 0.97rem;
+  word-break: break-word;
+}
+.task-deadline {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* ── DEADLINE LABEL (badge) ──────────────────────────────── */
+.deadline-label {
+  display: inline-block;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  width: fit-content;
+}
+.deadline-label.green  { background: #166534; color: #86efac; }
+.deadline-label.yellow { background: #713f12; color: #fde047; }
+.deadline-label.orange { background: #7c2d12; color: #fdba74; }
+.deadline-label.red    { background: #991b1b; color: #fca5a5; }
+
+/* ── TASK ACTIONS (right side: Done + Delete buttons) ────── */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.btn-complete,
+.btn-delete {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-complete:active,
+.btn-delete:active {
+  transform: scale(0.94);
+}
+.btn-complete {
+  background: #1e40af;
+  color: #bfdbfe;
+}
+.btn-complete:hover {
+  background: #2563eb;
+}
+.btn-delete {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+.btn-delete:hover {
+  background: #991b1b;
+}
+
+/* ── EMPTY STATE MESSAGE ─────────────────────────────────── */
+.empty-msg {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* ── RESPONSIVE TWEAKS ───────────────────────────────────── */
+@media (max-width: 480px) {
+  .app-container { padding: 16px 12px 50px; }
+  .app-header h1 { font-size: 1.6rem; }
+  .task-item { padding: 12px 10px; }
+  .task-actions { flex-direction: column; gap: 5px; }
+  .btn-complete, .btn-delete { width: 100%; text-align: center; }
+}
